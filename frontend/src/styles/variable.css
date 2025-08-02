@@ -1,0 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=Gloock&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+:root {
+  --color-primary-orange: #ed7600;
+  --color-accent-blue: #1a2f4b;
+}
+
+.font-logo {
+  font-family: "Gloock", serif;
+  font-weight: 400;
+}
+
+.font-heading {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+}
+
+.font-text {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+}
+
+.bg-primary-color {
+  background-color: var(--color-primary-orange);
+}
+
+.bg-accent-color {
+  background-color: var(--color-accent-blue);
+}
+
+.text-primary {
+  color: var(--color-primary-orange);
+}
+
+.text-accent {
+  color: var(--color-accent-blue);
+}
+
+.text-with-line {
+  position: relative;
+  display: inline-block;
+}
+
+.text-with-line::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  bottom: -0.8rem;
+  height: 4px;
+  background-color: var(--color-accent-blue);
+  border-radius: 2px;
+}
+
+.text-with-line-thin {
+  position: relative;
+  display: inline-block;
+}
+
+.text-with-line-thin::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  bottom: -0.8rem;
+  height: 2px;
+  background-color: var(--color-accent-blue);
+  border-radius: 1px;
+}
+
+.btn-primary-orange {
+  background-color: var(--color-primary-orange);
+  color: white;
+}
+
+.btn-primary-orange:hover {
+  opacity: 0.9;
+}

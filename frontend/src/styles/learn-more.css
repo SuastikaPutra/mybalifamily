@@ -1,0 +1,103 @@
+@import "./variable.css";
+
+.learn-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.learn-more-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.65rem 1rem; /* Tetap bagus untuk mobile dan desktop */
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  overflow: hidden;
+  /* Tambahkan ukuran font yang lebih besar untuk desktop */
+  @media (min-width: 768px) { /* Medium screens and up */
+    padding: 0.75rem 1.25rem; /* Sedikit lebih besar untuk desktop */
+  }
+}
+
+.learn-more-link .circle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.5rem; /* Lingkaran default lebih kecil untuk mobile */
+  height: 2.5rem;
+  background: var(--color-accent-blue);
+  border-radius: 999px;
+  z-index: 0;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+
+  /* Sesuaikan ukuran lingkaran untuk desktop */
+  @media (min-width: 768px) {
+    width: 3rem; /* Kembali ke ukuran aslinya atau sesuaikan */
+    height: 3rem;
+  }
+}
+
+/* Arrow icon */
+.learn-more-link .icon.arrow {
+  position: relative;
+  width: 1rem; /* Ukuran panah lebih kecil untuk mobile */
+  height: 0.125rem;
+  margin-right: 0.8rem; /* Margin lebih kecil untuk mobile */
+  background: none;
+  z-index: 1;
+
+  @media (min-width: 768px) {
+    width: 1.125rem; /* Kembali ke ukuran aslinya */
+    margin-right: 1.2rem; /* Kembali ke margin aslinya */
+  }
+}
+
+.learn-more-link .icon.arrow::before {
+  content: "";
+  position: absolute;
+  top: -0.25rem; /* Sesuaikan posisi vertikal panah */
+  right: 0.5rem; /* Sesuaikan posisi horizontal panah */
+  width: 0.5rem; /* Ukuran ujung panah lebih kecil untuk mobile */
+  height: 0.5rem;
+  border-top: 0.1rem solid #fff; /* Ketebalan border lebih tipis */
+  border-right: 0.1rem solid #fff;
+  transform: rotate(45deg);
+
+  @media (min-width: 768px) {
+    top: -0.40rem; /* Kembali ke ukuran aslinya */
+    right: 0.6rem; /* Kembali ke ukuran aslinya */
+    width: 0.625rem; /* Kembali ke ukuran aslinya */
+    height: 0.625rem; /* Kembali ke ukuran aslinya */
+    border-top: 0.125rem solid #fff; /* Kembali ke ketebalan aslinya */
+    border-right: 0.125rem solid #fff; /* Kembali ke ketebalan aslinya */
+  }
+}
+
+.learn-more-link .button-text {
+  color: #282936;
+  font-weight: 700;
+  line-height: 1.6;
+  text-transform: uppercase;
+  z-index: 1;
+  white-space: nowrap;
+  transition: color 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  /* Tidak perlu perubahan ukuran font di sini jika sudah diatur di .learn-more-link */
+}
+
+.learn-more-link:hover .circle {
+  width: 100%;
+}
+
+.learn-more-link:hover .icon.arrow::before {
+  border-color: #fff;
+}
+
+.learn-more-link:hover .button-text {
+  color: #fff;
+}
